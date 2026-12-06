@@ -1,1 +1,136 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineMotion AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080d19;color:#f5f7ff;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px 18px;text-align:center;
+  background:linear-gradient(120deg,#101d38,#102d55);
+  border-bottom:1px solid #263c60;
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}
+.logo span{color:#43b5ff}
+header p{color:#a9bad2;font-size:13px}
+main{max-width:680px;margin:25px auto;padding:0 16px}
+.card{
+  background:#111b2d;border:1px solid #263954;
+  border-radius:16px;padding:19px;margin-bottom:17px;
+}
+h2{font-size:18px;margin:0 0 16px}
+label{display:block;color:#c6d5e9;font-size:13px;margin:15px 0 8px}
+.upload{
+  border:2px dashed #3978b5;border-radius:13px;
+  padding:25px 12px;text-align:center;
+  background:#0b1526;cursor:pointer;
+}
+.upload strong{display:block;margin-bottom:8px;color:#65bdff}
+.upload small{color:#9aabc2}
+input[type=file]{display:none}
+#preview{display:none;max-width:100%;max-height:300px;
+  margin:16px auto 0;border-radius:10px}
+textarea,select{
+  width:100%;background:#091322;color:white;
+  border:1px solid #344a67;border-radius:10px;
+  padding:13px;font-size:14px;outline:none;
+}
+textarea{min-height:105px;resize:vertical}
+select{height:47px}
+.hint{font-size:12px;color:#91a5bf;line-height:1.5}
+button{
+  width:100%;padding:15px;border:0;border-radius:11px;
+  background:linear-gradient(100deg,#087bdc,#25b8ff);
+  color:white;font-size:16px;font-weight:bold;
+}
+button:disabled{opacity:.65;cursor:not-allowed}
+.status{font-size:12px;color:#9eb4d0;text-align:center;margin-top:13px}
+footer{text-align:center;padding:20px;color:#7287a4;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">CineMotion <span>AI</span></div>
+  <p>Bring your photos to life with AI video</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>01 · Upload your reference image</h2>
+    <label class="upload" for="imageInput">
+      <strong>＋ Choose an image</strong>
+      <small>JPG, PNG or WEBP · Select one photo</small>
+      <img id="preview" alt="Your uploaded image preview">
+    </label>
+    <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp">
+    <p class="hint">Your reference image will guide the video generation and help maintain the subject's appearance.</p>
+  </section>
+
+  <section class="card">
+    <h2>02 · Describe your video</h2>
+    <label for="prompt">Video prompt</label>
+    <textarea id="prompt" placeholder="Describe the movement, actions, environment, camera motion and visual style..."></textarea>
+
+    <label for="negative">Negative prompt</label>
+    <textarea id="negative" placeholder="Face changes, identity drift, flickering, glitches, extra fingers, distorted body, sudden cuts, blurry frames..."></textarea>
+  </section>
+
+  <section class="card">
+    <h2>03 · Video settings</h2>
+    <label for="duration">Target video duration</label>
+    <select id="duration">
+      <option value="40" selected>40 seconds (target)</option>
+      <option value="20">20 seconds</option>
+      <option value="10">10 seconds</option>
+      <option value="5">5 seconds</option>
+    </select>
+
+    <label for="aspect">Video format</label>
+    <select id="aspect">
+      <option value="9:16">9:16 · Portrait / Reels</option>
+      <option value="16:9">16:9 · Landscape</option>
+      <option value="1:1">1:1 · Square</option>
+    </select>
+
+    <p class="hint">40 seconds is our target setting. The actual available duration will depend on the AI model we connect.</p>
+  </section>
+
+  <section class="card">
+    <h2>04 · Generate your video</h2>
+    <button id="generate" disabled>AI ENGINE CONNECTION PENDING</button>
+    <p class="status" id="status">Upload an image to get started. Video generation will be enabled after we connect the AI engine.</p>
+  </section>
+</main>
+
+<footer>© 2026 CineMotion AI · Independent AI Video Project</footer>
+
+<script>
+const imageInput=document.getElementById("imageInput");
+const preview=document.getElementById("preview");
+const statusText=document.getElementById("status");
+
+imageInput.addEventListener("change",function(){
+  const file=this.files && this.files[0];
+  if(!file)return;
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    statusText.textContent="Please select a JPG, PNG or WEBP image.";
+    this.value="";
+    return;
+  }
+  if(preview.dataset.url)URL.revokeObjectURL(preview.dataset.url);
+  const url=URL.createObjectURL(file);
+  preview.src=url;
+  preview.dataset.url=url;
+  preview.style.display="block";
+  statusText.textContent="Image selected. AI engine connection is our next step.";
+});
+</script>
+</body>
+</html>
+
